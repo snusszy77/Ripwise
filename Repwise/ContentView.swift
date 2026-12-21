@@ -515,11 +515,23 @@ struct ProgressViewScreen: View {
     @EnvironmentObject private var store: RepwiseStore
 
     private var chartSessions: [WorkoutSession] { Array(store.sessions.sorted { $0.date < $1.date }.suffix(12)) }
-    private var topLifts: [(name: String, weight: Double)] {
-        let grouped = Dictionary(grouping: store.sessions.flatMap(\.sets), by: \.exerciseName)
-        return grouped.map { key, values in (key, values.map(\.weight).max() ?? 0) }
-            .sorted { $0.weight > $1.weight }.prefix(3).map { $0 }
+private var topLifts: [(name: String, weight: Double)] {
+    let allSets = store.sessions.flatMap { $0.sets }
+    let grouped = Dictionary(grouping: allSets, by: { $0.exerciseName })
+
+    var results: [(name: String, weight: Double)] = []
+
+    for (name, sets) in grouped {
+        var maxWeight = 0.0
+        for set in sets {
+            maxWeight = max(maxWeight, set.weight)
+        }
+        results.append((name: name, weight: maxWeight))
     }
+
+    results.sort { $0.weight > $1.weight }
+    return Array(results.prefix(3))
+}
 
     var body: some View {
         NavigationStack {
