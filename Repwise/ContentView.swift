@@ -656,7 +656,7 @@ struct SessionDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 17) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(session.date.formatted(date: .long, time: .short)).font(.system(size: 11, weight: .medium)).foregroundStyle(Color.rwMuted)
+                    Text(session.date.formatted(date: .long, time: .shortened)).font(.system(size: 11, weight: .medium)).foregroundStyle(Color.rwMuted)
                     Text(session.workoutName).font(.system(size: 25, weight: .bold, design: .rounded)).foregroundStyle(.white)
                 }
                 HStack(spacing: 10) {
